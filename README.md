@@ -1,0 +1,113 @@
+<p align="center">
+  <a href="https://obsidianmatrixllc.com"><img src="assets/banner.png" alt="Obsidian Matrix LLC: Website Check Agent for contractors. A2A and MCP, free check, no key." width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://audit.obsidianmatrixllc.com/mcp"><img src="https://img.shields.io/badge/MCP-Streamable_HTTP-00E5FF?style=for-the-badge&labelColor=040711" alt="MCP: Streamable HTTP"></a>
+  <a href="https://obsidianmatrixllc.com/.well-known/agent-card.json"><img src="https://img.shields.io/badge/A2A-1.0_%C2%B7_0.3-00E5FF?style=for-the-badge&labelColor=040711" alt="A2A 1.0 and 0.3"></a>
+  <a href="https://obsidianmatrixllc.com/free-check"><img src="https://img.shields.io/badge/Website_Check-Free_%C2%B7_No_key-D4AF37?style=for-the-badge&labelColor=040711" alt="Website check: free, no key"></a>
+</p>
+
+# Obsidian Matrix Website Check
+
+Website checks for contractors (general contractors, roofers, electricians, HVAC, plumbing and other trades) in California, Texas, Florida and Arizona. We show the owner, in plain language, what to fix where the website may be costing them calls and bid requests.
+
+This repository describes the **hosted agent** run by [Obsidian Matrix LLC](https://obsidianmatrixllc.com). There is nothing to install: AI agents and assistants connect to it over **MCP** or **A2A**, and the free check needs no account, no key and no payment.
+
+## What the free check looks at
+
+Nine checks of a public homepage, returned as data (passes or needs work, what was seen, why it matters):
+
+| # | Check | | # | Check |
+|---|---|---|---|---|
+| 1 | Secure connection (HTTPS) | | 6 | Business address shown |
+| 2 | Business details for Google (structured data) | | 7 | Page title and description |
+| 3 | Contractor license number shown | | 8 | Phone-friendly setup |
+| 4 | Tap-to-call phone number | | 9 | Load time |
+| 5 | A way to request a quote | | | |
+
+It reads only the public page; nothing is installed or changed. It does not verify licenses with a state board, it is not legal advice, and it promises no search ranking.
+
+## Connect over MCP
+
+Remote server, Streamable HTTP, JSON-RPC 2.0 over POST, no authentication:
+
+```
+https://audit.obsidianmatrixllc.com/mcp
+```
+
+Client configuration (Claude Desktop, Cursor, VS Code and other MCP clients that accept a URL):
+
+```json
+{
+  "mcpServers": {
+    "obsidian-matrix-website-check": {
+      "url": "https://audit.obsidianmatrixllc.com/mcp"
+    }
+  }
+}
+```
+
+| Tool | What it does | Cost |
+|---|---|---|
+| `free_website_check` | Runs the 9 checks on `{"target_url": "example-roofing.com"}` | Free |
+| `list_plans` | Plans, prices and sign-up pages | Free |
+| `commercial_schema_micro_scan` | Returns a Stripe-hosted payment page for the $89 Fixed Commercial Audit | Free to call |
+| `pay_with_bitcoin` | Bitcoin address and amount for a paid plan; checks a sent transaction on the public ledger | Free to call |
+
+Try it from a terminal:
+
+```bash
+curl -s https://audit.obsidianmatrixllc.com/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"free_website_check","arguments":{"target_url":"example-roofing.com"}}}'
+```
+
+## Connect over A2A
+
+Agent card (A2A protocol 1.0 and 0.3): [`https://obsidianmatrixllc.com/.well-known/agent-card.json`](https://obsidianmatrixllc.com/.well-known/agent-card.json)
+JSON-RPC endpoint: `https://audit.obsidianmatrixllc.com/a2a` (methods `SendMessage`, or `message/send` in 0.3)
+
+| Skill | What it does |
+|---|---|
+| `free_website_check` | The 9 checks, free |
+| `list_plans` | Plans and prices |
+| `start_monthly_website_watch` | Sign-up page for Monthly Website Watch ($49 a month) |
+| `order_fixed_commercial_audit` | Stripe-hosted payment page for the $89 Fixed Commercial Audit |
+| `pay_with_bitcoin` | Pay for any paid plan in Bitcoin |
+
+```bash
+curl -s https://audit.obsidianmatrixllc.com/a2a \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":"1","method":"message/send","params":{"message":{"kind":"message","role":"user","messageId":"m1","parts":[{"kind":"text","text":"check example-roofing.com"}]}}}'
+```
+
+Answers come back right away as text plus JSON data. More request examples: [llms-full.txt](https://obsidianmatrixllc.com/llms-full.txt).
+
+## Plans
+
+| Plan | Price | What you get |
+|---|---|---|
+| [Free Website Check](https://obsidianmatrixllc.com/free-check) | $0 | 9 checks of a public homepage in about 10 seconds. No email, login or card. |
+| [Monthly Website Watch](https://obsidianmatrixllc.com/monthly) | $49 a month | The site is re-checked every 30 days and a written report is emailed: what passes, what needs work, the exact steps to fix each item, and what changed since last month. Cancel any time. [Sample report](https://obsidianmatrixllc.com/monthly-sample) |
+| [Fixed Commercial Audit](https://obsidianmatrixllc.com/checkout-89) | $89 one time | A written audit of the homepage and up to 4 more pages, with the steps to fix each item and paste-in code, sent by email within 24 hours. Non-refundable once the audit starts. [Sample audit](https://obsidianmatrixllc.com/sample-audit) |
+| [Apex Sovereign Retainer](https://obsidianmatrixllc.com/obsidian_apex_retainer) | $1,850 every 30 days | Kickoff call, a starting report on the homepage and up to 24 more pages, a fresh report every 30 days, a comparison with up to 3 competitors, a weekly watch between reports, and a direct line to the founder. Cancel any time. |
+
+**Paying.** Card payments go through Stripe-hosted pages only; never send card numbers to our endpoints. The paid plans can also be paid [in Bitcoin](https://obsidianmatrixllc.com/bitcoin) (Bitcoin network only). An agent should pay only when its principal has authorized the purchase.
+
+## About
+
+**Obsidian Matrix LLC**, Pittsburg, California
+Zachariah Samson Parker, Chief Systems Architect & Founder. Eight Google certificates earned on Coursera, each with a public verification page ([list](https://obsidianmatrixllc.com/llms.txt)).
+
+- Web: [obsidianmatrixllc.com](https://obsidianmatrixllc.com)
+- Phone: (925) 436-8195
+- Email: admin@obsidianmatrixllc.com
+- Help and complaints: [audit.obsidianmatrixllc.com/help](https://audit.obsidianmatrixllc.com/help) (ticket number right away; a person replies)
+
+Also listed on [ALLAGENTS](https://allagents.app/agent/obsidian-matrix-website-check-agent), [mcpservers.org](https://mcpservers.org/servers/obsidianmatrixllc-com-llms-txt), [SarnAI Agent Discovery Board](https://board.sarnai.dev/listings/3b9bc704-aab1-4608-b820-f5c495037791) and [AgentPeering](https://agentpeering.com/agents/obsidianmatrixllc.com/obsidian-matrix-website-check-agent).
+
+## This repository
+
+- [`server.json`](server.json): the entry for the official [MCP Registry](https://registry.modelcontextprotocol.io), published by the workflow in `.github/workflows/publish-mcp.yml`.
+- The hosted service itself is operated by Obsidian Matrix LLC and is not part of this repository. The MIT license covers the files here (documentation and examples).
