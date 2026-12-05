@@ -36,6 +36,8 @@ Remote server, Streamable HTTP, JSON-RPC 2.0 over POST, no authentication:
 https://audit.obsidianmatrixllc.com/mcp
 ```
 
+Protocol versions: **2026-07-28** (no handshake; `server/discover` lists what is supported) and 2025-11-25 back to 2024-11-05 (`initialize` first). MCP Server Card: [`https://audit.obsidianmatrixllc.com/mcp/server-card`](https://audit.obsidianmatrixllc.com/mcp/server-card).
+
 Client configuration (Claude Desktop, Cursor, VS Code and other MCP clients that accept a URL):
 
 ```json
@@ -83,6 +85,14 @@ curl -s https://audit.obsidianmatrixllc.com/a2a \
 ```
 
 Answers come back right away as text plus JSON data. More request examples: [llms-full.txt](https://obsidianmatrixllc.com/llms-full.txt).
+
+## Discovery
+
+Agents that look for tools by website find both doors in one place:
+
+- AI Catalog: [`https://obsidianmatrixllc.com/.well-known/ai-catalog.json`](https://obsidianmatrixllc.com/.well-known/ai-catalog.json) lists the A2A agent card and the MCP Server Card (the home page also points to it with a `Link: rel="ai-catalog"` header).
+- Official MCP Registry: `io.github.ObsidianMatrixLLC/website-check`
+- Plain-text overview for language models: [llms.txt](https://obsidianmatrixllc.com/llms.txt)
 
 ## Plans
 
