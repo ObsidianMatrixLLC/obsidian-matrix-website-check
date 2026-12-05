@@ -86,6 +86,16 @@ curl -s https://audit.obsidianmatrixllc.com/a2a \
 
 Answers come back right away as text plus JSON data. More request examples: [llms-full.txt](https://obsidianmatrixllc.com/llms-full.txt).
 
+## Read-only edition (Claude Connectors Directory)
+
+For directories that list only read-only tools, the same free check is also served at:
+
+```
+https://audit.obsidianmatrixllc.com/mcp/free
+```
+
+It has two tools, `free_website_check` and `list_plans`, both read-only, with no sign-in. It has no order or payment tools. Add it in Claude as a custom connector (Settings, Connectors, Add custom connector) and ask, for example: "Check example-roofing.com and tell me what to fix first." Privacy policy: https://obsidianmatrixllc.com/privacy
+
 ## Discovery
 
 Agents that look for tools by website find both doors in one place:
