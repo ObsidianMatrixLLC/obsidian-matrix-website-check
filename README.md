@@ -132,7 +132,7 @@ An agent should pay only when its principal has authorized the purchase. Every p
 ## About
 
 **Obsidian Matrix LLC**, Pittsburg, California
-Zachariah Samson Parker, Chief Systems Architect & Founder. Eight Google certificates earned on Coursera, each with a public verification page ([list](https://obsidianmatrixllc.com/llms.txt)).
+Zachariah Samson Parker, Chief Systems Architect & Founder. Nine Google certificates earned on Coursera, each with a public verification page ([list](https://obsidianmatrixllc.com/llms.txt)).
 
 - Web: [obsidianmatrixllc.com](https://obsidianmatrixllc.com)
 - Phone: (925) 436-8195
