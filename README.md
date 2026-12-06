@@ -56,6 +56,8 @@ Client configuration (Claude Desktop, Cursor, VS Code and other MCP clients that
 | `list_plans` | Plans, prices and sign-up pages | Free |
 | `commercial_schema_micro_scan` | Returns a Stripe-hosted payment page for the $89 Fixed Commercial Audit | Free to call |
 | `pay_with_bitcoin` | Bitcoin address and amount for a paid plan; checks a sent transaction on the public ledger | Free to call |
+| `buy_with_usdc_x402` | The x402 payment addresses for a paid plan in USDC on Base or USDC on Solana | Free to call |
+| `pay_with_crypto_transfer` | A quote for a paid plan in USDC on Ethereum, or Bitcoin on Base or Solana (cbBTC); checks the transfer you sent | Free to call |
 
 Try it from a terminal:
 
@@ -77,6 +79,8 @@ JSON-RPC endpoint: `https://audit.obsidianmatrixllc.com/a2a` (methods `SendMessa
 | `start_monthly_website_watch` | Sign-up page for Monthly Website Watch ($49 a month) |
 | `order_fixed_commercial_audit` | Stripe-hosted payment page for the $89 Fixed Commercial Audit |
 | `pay_with_bitcoin` | Pay for any paid plan in Bitcoin |
+| `buy_with_usdc_x402` | Pay for any paid plan with USDC on Base or Solana (x402) |
+| `pay_with_crypto_transfer` | Pay for any paid plan with USDC on Ethereum, or Bitcoin on Base or Solana (cbBTC) |
 
 ```bash
 curl -s https://audit.obsidianmatrixllc.com/a2a \
@@ -94,7 +98,7 @@ For directories that list only read-only tools, the same free check is also serv
 https://audit.obsidianmatrixllc.com/mcp/free
 ```
 
-It has two tools, `free_website_check` and `list_plans`, both read-only, with no sign-in. It has no order or payment tools. Add it in Claude as a custom connector (Settings, Connectors, Add custom connector) and ask, for example: "Check example-roofing.com and tell me what to fix first." Privacy policy: https://obsidianmatrixllc.com/privacy
+It has two tools, `free_website_check` and `list_plans`, both read-only, with no sign-in. It has no order or payment tools. It is listed in the [Claude Connectors Directory](https://claude.ai/directory/connectors/obsidian-matrix-website-check); you can also add it in Claude as a custom connector (Settings, Connectors, Add custom connector). Then ask, for example: "Check example-roofing.com and tell me what to fix first." Privacy policy: https://obsidianmatrixllc.com/privacy
 
 ## Discovery
 
@@ -102,6 +106,7 @@ Agents that look for tools by website find both doors in one place:
 
 - AI Catalog: [`https://obsidianmatrixllc.com/.well-known/ai-catalog.json`](https://obsidianmatrixllc.com/.well-known/ai-catalog.json) lists the A2A agent card and the MCP Server Card (the home page also points to it with a `Link: rel="ai-catalog"` header).
 - Official MCP Registry: `io.github.ObsidianMatrixLLC/website-check`
+- OpenAPI description of the USDC (x402) payment endpoints: [`https://audit.obsidianmatrixllc.com/openapi.json`](https://audit.obsidianmatrixllc.com/openapi.json)
 - Plain-text overview for language models: [llms.txt](https://obsidianmatrixllc.com/llms.txt)
 
 ## Plans
@@ -113,7 +118,16 @@ Agents that look for tools by website find both doors in one place:
 | [Fixed Commercial Audit](https://obsidianmatrixllc.com/checkout-89) | $89 one time | A written audit of the homepage and up to 4 more pages, with the steps to fix each item and paste-in code, sent by email within 24 hours. Non-refundable once the audit starts. [Sample audit](https://obsidianmatrixllc.com/sample-audit) |
 | [Apex Sovereign Retainer](https://obsidianmatrixllc.com/obsidian_apex_retainer) | $1,850 every 30 days | Kickoff call, a starting report on the homepage and up to 24 more pages, a fresh report every 30 days, a comparison with up to 3 competitors, a weekly watch between reports, and a direct line to the founder. Cancel any time. |
 
-**Paying.** Card payments go through Stripe-hosted pages only; never send card numbers to our endpoints. The paid plans can also be paid [in Bitcoin](https://obsidianmatrixllc.com/bitcoin) (Bitcoin network only). An agent should pay only when its principal has authorized the purchase.
+### Ways to pay
+
+An agent should pay only when its principal has authorized the purchase. Every payment is checked on its own network before an order starts.
+
+| Way to pay | How |
+|---|---|
+| Card | Stripe-hosted pages only: [$89 audit](https://obsidianmatrixllc.com/checkout-89), [$49 a month](https://obsidianmatrixllc.com/monthly), [$1,850 retainer](https://obsidianmatrixllc.com/#packages). Never send card numbers to our endpoints. |
+| USDC on Base or USDC on Solana | [x402](https://www.x402.org): `POST` a JSON body with `domain` and `email` to `https://audit.obsidianmatrixllc.com/x402/fixed-commercial-audit`, `/x402/monthly-website-watch` (add `months`, 1 to 12) or `/x402/apex-sovereign-retainer`. The first answer is HTTP 402 with the payment terms. Tool and skill: `buy_with_usdc_x402`. |
+| USDC on Ethereum, Bitcoin on Base or Solana (cbBTC) | Ask for a quote, send the transfer yourself, then report the transaction. Tool and skill: `pay_with_crypto_transfer`. |
+| Bitcoin (Bitcoin network) | [obsidianmatrixllc.com/bitcoin](https://obsidianmatrixllc.com/bitcoin), or the tool and skill `pay_with_bitcoin`. |
 
 ## About
 
@@ -125,7 +139,7 @@ Zachariah Samson Parker, Chief Systems Architect & Founder. Eight Google certifi
 - Email: admin@obsidianmatrixllc.com
 - Help and complaints: [audit.obsidianmatrixllc.com/help](https://audit.obsidianmatrixllc.com/help) (ticket number right away; a person replies)
 
-Also listed on [ALLAGENTS](https://allagents.app/agent/obsidian-matrix-website-check-agent), [mcpservers.org](https://mcpservers.org/servers/obsidianmatrixllc-com-llms-txt), [SarnAI Agent Discovery Board](https://board.sarnai.dev/listings/3b9bc704-aab1-4608-b820-f5c495037791) and [AgentPeering](https://agentpeering.com/agents/obsidianmatrixllc.com/obsidian-matrix-website-check-agent).
+Also listed on the [Claude Connectors Directory](https://claude.ai/directory/connectors/obsidian-matrix-website-check), [Glama](https://glama.ai/mcp/connectors/io.github.ObsidianMatrixLLC/website-check), [AllMCPs](https://allmcps.com/mcp/obsidian-matrix-website-check), [ALLAGENTS](https://allagents.app/agent/obsidian-matrix-website-check-agent), [mcpservers.org](https://mcpservers.org/servers/obsidianmatrixllc-com-llms-txt), [SarnAI Agent Discovery Board](https://board.sarnai.dev/listings/3b9bc704-aab1-4608-b820-f5c495037791), [AgentPeering](https://agentpeering.com/agents/obsidianmatrixllc.com/obsidian-matrix-website-check-agent), [awesome-a2a](https://github.com/ai-boost/awesome-a2a), [x402scan](https://www.x402scan.com/server/b1f0f6b3-5f7f-472e-bdec-2a339e5d9df7) and [402 Index](https://402index.io/).
 
 ## This repository
 
