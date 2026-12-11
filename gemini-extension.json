@@ -1,0 +1,10 @@
+{
+  "name": "obsidian-matrix-website-check",
+  "version": "1.0.0",
+  "description": "Check a contractor's website against 9 basics (HTTPS, license number shown, tap-to-call phone, quote request, address, Google business details, title and description, phone-friendly setup, load time) and get each item in plain language. Read-only: it looks at the public homepage only.",
+  "mcpServers": {
+    "obsidian-matrix-website-check": {
+      "httpUrl": "https://audit.obsidianmatrixllc.com/mcp/free"
+    }
+  }
+}
