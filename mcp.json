@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "obsidian-matrix-website-check": {
+      "type": "streamable-http",
+      "url": "https://audit.obsidianmatrixllc.com/mcp/free"
+    }
+  }
+}

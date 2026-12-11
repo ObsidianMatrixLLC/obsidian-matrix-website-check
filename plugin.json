@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "obsidian-matrix-website-check",
+  "version": "1.0.0",
+  "description": "Check a contractor's website against 9 basics (HTTPS, license number shown, tap-to-call phone, quote request, address, Google business details, title and description, phone-friendly setup, load time) and get each item in plain language. Read-only: it looks at the public homepage only.",
+  "author": {
+    "name": "Obsidian Matrix LLC",
+    "email": "admin@obsidianmatrixllc.com",
+    "url": "https://obsidianmatrixllc.com"
+  },
+  "homepage": "https://obsidianmatrixllc.com/agents",
+  "repository": "https://github.com/ObsidianMatrixLLC/obsidian-matrix-website-check",
+  "license": "MIT",
+  "keywords": [
+    "contractors",
+    "website-check",
+    "small-business",
+    "local-business",
+    "hvac",
+    "plumbing",
+    "roofing",
+    "electricians",
+    "mcp",
+    "a2a"
+  ]
+}

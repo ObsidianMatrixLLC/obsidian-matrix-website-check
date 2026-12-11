@@ -100,6 +100,17 @@ https://audit.obsidianmatrixllc.com/mcp/free
 
 It has two tools, `free_website_check` and `list_plans`, both read-only, with no sign-in. It has no order or payment tools. It is listed in the [Claude Connectors Directory](https://claude.ai/directory/connectors/obsidian-matrix-website-check); you can also add it in Claude as a custom connector (Settings, Connectors, Add custom connector). Then ask, for example: "Check example-roofing.com and tell me what to fix first." Privacy policy: https://obsidianmatrixllc.com/privacy
 
+## Use it as a plugin (Agent Plugins)
+
+This repository is also an [Agent Plugins](https://agent-plugins.org) 1.0.0 package, the open format for packaging MCP servers and skills so that one folder loads in more than one agent client:
+
+- [`plugin.json`](plugin.json): the manifest.
+- [`mcp.json`](mcp.json): points to the read-only edition above (`https://audit.obsidianmatrixllc.com/mcp/free`, Streamable HTTP, no sign-in).
+- [`skills/check-contractor-website/SKILL.md`](skills/check-contractor-website/SKILL.md): tells the agent when to run the check, how to report the results and what the limits of the check are.
+- [`gemini-extension.json`](gemini-extension.json): the same read-only server as a Gemini CLI extension manifest.
+
+Clients that read the Agent Plugins format can load it from this repository. Nothing runs on your machine: the plugin only connects to the hosted read-only server.
+
 ## Discovery
 
 Agents that look for tools by website find both doors in one place:
@@ -144,4 +155,6 @@ Also listed on the [Claude Connectors Directory](https://claude.ai/directory/con
 ## This repository
 
 - [`server.json`](server.json): the entry for the official [MCP Registry](https://registry.modelcontextprotocol.io), published by the workflow in `.github/workflows/publish-mcp.yml`.
+- [`plugin.json`](plugin.json), [`mcp.json`](mcp.json) and [`skills/`](skills): the Agent Plugins package described above.
+- [`gemini-extension.json`](gemini-extension.json): Gemini CLI extension manifest for the same read-only server.
 - The hosted service itself is operated by Obsidian Matrix LLC and is not part of this repository. The MIT license covers the files here (documentation and examples).
