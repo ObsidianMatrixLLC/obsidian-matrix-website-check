@@ -75,6 +75,8 @@ JSON-RPC endpoint: `https://audit.obsidianmatrixllc.com/a2a` (methods `SendMessa
 | Skill | What it does |
 |---|---|
 | `free_website_check` | The 9 checks, free |
+| `compare_websites` | The 9 checks on two websites, side by side: how many each passes and which checks only one of them passes. Free |
+| `explain_checks` | What each of the 9 checks looks for, when it passes and why it matters. Reads no website. Free |
 | `list_plans` | Plans and prices |
 | `start_monthly_website_watch` | Sign-up page for Monthly Website Watch ($49 a month) |
 | `order_fixed_commercial_audit` | Stripe-hosted payment page for the $89 Fixed Commercial Audit |
@@ -87,6 +89,20 @@ curl -s https://audit.obsidianmatrixllc.com/a2a \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":"1","method":"message/send","params":{"message":{"kind":"message","role":"user","messageId":"m1","parts":[{"kind":"text","text":"check example-roofing.com"}]}}}'
 ```
+
+Compare two websites, or ask what a check means:
+
+```bash
+curl -s https://audit.obsidianmatrixllc.com/a2a \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":"2","method":"message/send","params":{"message":{"kind":"message","role":"user","messageId":"m2","parts":[{"kind":"text","text":"compare example-roofing.com with other-roofing.com"}]}}}'
+
+curl -s https://audit.obsidianmatrixllc.com/a2a \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":"3","method":"message/send","params":{"message":{"kind":"message","role":"user","messageId":"m3","parts":[{"kind":"text","text":"explain the tap-to-call check"}]}}}'
+```
+
+The comparison shows where each website stands. Like the free check, it does not include the steps to fix an item; those are in the paid reports.
 
 Answers come back right away as text plus JSON data. More request examples: [llms-full.txt](https://obsidianmatrixllc.com/llms-full.txt).
 
